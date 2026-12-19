@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useRef } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useRef } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
@@ -25,12 +25,6 @@ const SmoothScrollContext = createContext<SmoothScrollContextType>({
 });
 
 export const useSmoothScroll = () => useContext(SmoothScrollContext);
-
-declare global {
-  interface Window {
-    lenis?: Lenis;
-  }
-}
 
 interface SmoothScrollProviderProps {
   children: React.ReactNode;
@@ -63,7 +57,6 @@ export const SmoothScrollProvider: React.FC<SmoothScrollProviderProps> = ({
     });
 
     lenisRef.current = lenis;
-    window.lenis = lenis;
 
     let rafId: number;
     function raf(time: number) {
@@ -74,20 +67,17 @@ export const SmoothScrollProvider: React.FC<SmoothScrollProviderProps> = ({
 
     // Global listener for anchor link clicks
     const handleAnchorClick = (e: MouseEvent) => {
-      const target = (e.target as HTMLElement).closest('a[href^="#"]');
-      if (target) {
-        const href = target.getAttribute("href");
-        if (href && href.startsWith("#") && href.length > 1) {
-          const targetEl = document.querySelector(href);
-          if (targetEl) {
-            e.preventDefault();
-            lenis.scrollTo(targetEl as HTMLElement, {
-              offset: -50,
-              duration: 1.2,
-            });
-          }
-        }
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
       }
+      if (!(e.target instanceof Element)) return;
+      const anchor = e.target.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!anchor?.hash) return;
+      const section = document.getElementById(anchor.hash.slice(1));
+      if (!section) return;
+
+      e.preventDefault();
+      lenis.scrollTo(section, { offset: -50, duration: 1.25 });
     };
 
     document.addEventListener("click", handleAnchorClick);
@@ -97,7 +87,6 @@ export const SmoothScrollProvider: React.FC<SmoothScrollProviderProps> = ({
       cancelAnimationFrame(rafId);
       lenis.destroy();
       lenisRef.current = null;
-      delete window.lenis;
     };
   }, []);
 
@@ -112,23 +101,24 @@ export const SmoothScrollProvider: React.FC<SmoothScrollProviderProps> = ({
   ) => {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(target, options);
-    } else if (typeof target === "string" && target.startsWith("#")) {
-      const el = document.querySelector(target);
-      el?.scrollIntoView({ behavior: "smooth" });
-    } else if (typeof target === "number") {
-      window.scrollTo({ top: target, behavior: "smooth" });
-    } else if (target instanceof HTMLElement) {
-      target.scrollIntoView({ behavior: "smooth" });
+      return;
     }
+
+    const element = typeof target === "string" ? document.querySelector(target) : target;
+    if (element === null) return;
+    const top = typeof element === "number"
+      ? element
+      : element.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top + (options?.offset ?? 0) });
   };
 
-  const stop = () => {
+  const stop = useCallback(() => {
     lenisRef.current?.stop();
-  };
+  }, []);
 
-  const start = () => {
+  const start = useCallback(() => {
     lenisRef.current?.start();
-  };
+  }, []);
 
   return (
     <SmoothScrollContext.Provider

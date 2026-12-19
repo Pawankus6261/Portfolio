@@ -1,0 +1,74 @@
+.story-cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 620 / 450;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid var(--hairline-strong);
+  background: radial-gradient(ellipse at 47% 49%, #1c2b76 0%, #0e1637 43%, #0a0b14 80%);
+}
+
+.story-cover svg {
+  width: 100%;
+}
+
+.cover-fasalsathii {
+  background: radial-gradient(ellipse at 50% 40%, #153a35, #0a1415 75%);
+}
+
+.cover-fasalsathii svg {
+  filter: hue-rotate(-56deg);
+}
+
+.story-screenshot {
+  position: relative;
+  padding: 5%;
+}
+
+.story-screenshot img {
+  border-radius: .4rem;
+  width: 100%;
+}
+
+.story-screenshot span {
+  position: absolute;
+  right: 5%;
+  bottom: 4%;
+  font-size: .86rem;
+}
+
+.story-portrait {
+  container-type: inline-size;
+}
+
+.story-portrait img,
+.story-portrait b {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.story-portrait img {
+  height: 87%;
+  bottom: 0;
+}
+
+.story-portrait b {
+  top: 3%;
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+  font: 800 24cqi/1 var(--font-display);
+  letter-spacing: -.03em;
+}
+
+.story-portrait b:last-child {
+  top: 56%;
+  font-size: 14cqi;
+  letter-spacing: .015em;
+  text-shadow: 0 3px 18px #0009;
+}

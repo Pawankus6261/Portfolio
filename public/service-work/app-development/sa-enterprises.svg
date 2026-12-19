@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 450">
+  <title>S.A. Enterprises mobile app illustration</title>
+  <defs>
+    <radialGradient id="sky" r=".77">
+      <stop stop-color="#243887"/>
+      <stop offset=".6" stop-color="#101838"/>
+      <stop offset="1" stop-color="#0a0b14"/>
+    </radialGradient>
+    <linearGradient id="rim" x2=".75" y2="1">
+      <stop stop-color="#fbfdff"/>
+      <stop offset=".55" stop-color="#95b2ff"/>
+      <stop offset="1" stop-color="#5468ed"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".55" y2="1">
+      <stop stop-color="#40508c"/>
+      <stop offset=".5" stop-color="#152464"/>
+      <stop offset="1" stop-color="#080d27"/>
+    </linearGradient>
+    <linearGradient id="roof" x2=".75" y2="1">
+      <stop stop-color="#c1daff"/>
+      <stop offset=".6" stop-color="#5176ff"/>
+      <stop offset="1" stop-color="#2739cb"/>
+    </linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="#b6c5ff" opacity=".24"/>
+    </pattern>
+    <pattern id="lines" width="7" height="7" patternUnits="userSpaceOnUse">
+      <path d="M0 0V7" stroke="#a4baff" stroke-width="1.6"/>
+    </pattern>
+    <g id="tower" stroke-linejoin="round" stroke="url(#rim)" stroke-width="1.1">
+      <path d="M0 0 43 21 0 42-43 21Z" fill="url(#roof)"/>
+      <path d="M-43 21 0 42V126L-43 105Z" fill="#213ac8"/>
+      <path d="M0 42 43 21V105L0 126Z" fill="#0c144a"/>
+      <path d="M-43 21 0 42 43 21V105L0 126-43 105Z" fill="url(#lines)" opacity=".6"/>
+    </g>
+  </defs>
+  <rect width="620" height="450" fill="url(#sky)"/>
+  <rect width="620" height="450" fill="url(#dots)"/>
+  <g fill="none" stroke="#869cff" stroke-opacity=".35" transform="translate(310 225) rotate(-27)">
+    <ellipse rx="248" ry="91"/>
+    <ellipse rx="263" ry="103" stroke-dasharray="2 6"/>
+    <circle cx="-248" r="4" fill="#e2eaff"/>
+    <circle cx="248" r="4" fill="#e2eaff"/>
+  </g>
+  <g transform="translate(310 220) rotate(11)">
+    <rect x="-105" y="-169" width="196" height="362" rx="35" fill="#121a4a" stroke="#566ee9" stroke-width="2"/>
+    <rect x="-98" y="-181" width="196" height="362" rx="35" fill="url(#glass)" stroke="url(#rim)" stroke-width="3"/>
+    <rect x="-89" y="-172" width="178" height="344" rx="28" fill="none" stroke="#9eafff" opacity=".4"/>
+    <rect x="-27" y="-160" width="54" height="12" rx="6" fill="#060a20"/>
+    <path d="M-30 157H30" stroke="#c8d3ff" stroke-width="3" stroke-linecap="round"/>
+    <g transform="translate(0 -2) scale(1.23)">
+      <use href="#tower" y="-98"/>
+      <use href="#tower" x="-45" y="-64"/>
+      <use href="#tower" x="45" y="-51"/>
+      <use href="#tower" y="-18"/>
+    </g>
+  </g>
+</svg>

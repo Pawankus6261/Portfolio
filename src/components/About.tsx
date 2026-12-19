@@ -1,14 +1,19 @@
 import { useEffect, useRef } from "react";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/animations/ScrollReveal";
 
-const ABOUT_TEXT =
-  "I am a software engineer and AI researcher obsessed with the convergence of intelligent deep models and tactile digital systems. Currently pursuing B.Tech in CSE with specialization in AI & Machine Learning (2024–2028), while leading DevLinkHub as founder and community head. I bridge complex theoretical architectures into high-throughput, beautifully orchestrated production products that perform under real-world scale.";
+const ABOUT_TEXT = "I build with people and for real use.";
+
+const ABOUT_DETAILS = [
+  "I started building for the web in 2024. In 2025, my team took Vaitra, a healthcare prototype, to a Bhopal hackathon. In December 2026, I helped run an eight-hour AI challenge for 250 people on campus.",
+  "That experience shapes what I build: event dashboards that consider the registration desk, mentors, and evaluators, along with websites and web apps people can use day to day.",
+  "I work mainly with React, Next.js, Python, FastAPI, and PostgreSQL. I’m studying Computer Science and Engineering with a focus on AI and Machine Learning at BIST Bhopal.",
+];
 
 const FACTS = [
-  { label: "01 · Community", value: "Founder & Head @ DevLinkHub" },
-  { label: "02 · Ambassadorship", value: "Google & GFG Ambassador" },
-  { label: "03 · Education", value: "B.Tech CSE (AI & ML) · 2024–2028" },
-  { label: "04 · Location", value: "Bhopal, MP, India" },
+  { label: "01 · Community", value: "Founder & Community Head · DevLinkHub" },
+  { label: "02 · Location", value: "Bhopal, India" },
+  { label: "03 · Education", value: "BIST · CSE (AI & ML) · 2024–2028" },
+  { label: "04 · Languages", value: "Hindi & English" },
 ];
 
 const About = () => {
@@ -58,6 +63,12 @@ const About = () => {
           </p>
         </ScrollReveal>
 
+        <ScrollReveal direction="up" distance={20} duration={0.6} delay={0.15}>
+          <div className="about-details">
+            {ABOUT_DETAILS.map((detail) => <p key={detail}>{detail}</p>)}
+          </div>
+        </ScrollReveal>
+
         {/* Minimal Facts Row with Staggered Entrance */}
         <StaggerContainer className="facts-grid" delayChildren={0.15} staggerDelay={0.09}>
           {FACTS.map((fact, idx) => (
@@ -104,6 +115,20 @@ const About = () => {
           color: var(--bone);
         }
 
+        .about-details {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: clamp(1.25rem, 3vw, 3rem);
+          max-width: 1120px;
+          margin: -1rem 0 clamp(2.5rem, 6vh, 6rem);
+        }
+
+        .about-details p {
+          color: var(--muted-gray);
+          font-size: 1rem;
+          line-height: 1.75;
+        }
+
         .facts-grid {
           display: grid;
           grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -134,6 +159,11 @@ const About = () => {
         }
 
         @media (max-width: 640px) {
+          .about-details {
+            grid-template-columns: 1fr;
+            gap: 0.5rem;
+            margin-top: -1.5rem;
+          }
           .facts-grid {
             grid-template-columns: 1fr;
             gap: 1.5rem;

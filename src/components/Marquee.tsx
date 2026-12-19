@@ -1,12 +1,12 @@
 const Marquee = () => {
   const items = [
-    "Full Stack Architecture",
-    "AI & Machine Learning",
+    "Full-Stack Developer",
     "Founder @ DevLinkHub",
-    "High-Concurrency Microservices",
-    "Next.js & TypeScript",
-    "TensorFlow & PyTorch",
-    "Tactile Creative Engineering",
+    "React · Next.js · TypeScript",
+    "Python · FastAPI · PostgreSQL",
+    "Community & Events",
+    "Bhopal, India",
+    "Available for Freelance",
   ];
 
   return (

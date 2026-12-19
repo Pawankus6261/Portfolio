@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 450" fill="none">
+  <defs>
+    <radialGradient id="light" cx=".53" cy=".45" r=".62">
+      <stop stop-color="#6141c7"/><stop offset=".6" stop-color="#24194e"/><stop offset="1" stop-color="#0e0b18"/>
+    </radialGradient>
+    <linearGradient id="edge" x2=".2" y2="1">
+      <stop stop-color="#fbecff"/><stop offset=".5" stop-color="#9988f9"/><stop offset="1" stop-color="#f4e3ff"/>
+    </linearGradient>
+    <path id="cross" d="M164 96h84l66 89 68-89h70L352 225l107 138h-86l-67-92-69 92h-73l103-133Z"/>
+    <g id="stack" stroke="url(#edge)" stroke-width="1.4">
+      <use href="#cross"/>
+      <use href="#cross" x="2" y="-1"/>
+      <use href="#cross" x="4" y="-2"/>
+      <use href="#cross" x="6" y="-3"/>
+      <use href="#cross" x="8" y="-4"/>
+    </g>
+  </defs>
+  <rect width="620" height="450" fill="url(#light)"/>
+  <use href="#stack" x="-24" y="12" opacity=".28"/>
+  <use href="#stack" x="-14" y="7" opacity=".42"/>
+  <use href="#stack" x="-4" y="2" opacity=".55"/>
+  <use href="#stack" x="6" y="-3" opacity=".72"/>
+  <use href="#stack" x="16" y="-8"/>
+  <use href="#cross" x="26" y="-13" fill="#100e28" stroke="#e8e1ff" stroke-width="2"/>
+</svg>

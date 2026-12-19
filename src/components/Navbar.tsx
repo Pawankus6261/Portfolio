@@ -5,6 +5,7 @@ import { useSmoothScroll } from "@/context/SmoothScrollContext";
 const NAV_ITEMS = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
+  { id: "services", label: "Services" },
   { id: "stack", label: "Stack" },
   { id: "work", label: "Work" },
   { id: "experience", label: "Experience" },
@@ -22,6 +23,9 @@ const Navbar = ({ isReady = true }: NavbarProps) => {
 
   const navLinksWrapRef = useRef<HTMLDivElement>(null);
   const activePillRef = useRef<HTMLDivElement>(null);
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const mobileCloseRef = useRef<HTMLButtonElement>(null);
+  const mobileContactRef = useRef<HTMLAnchorElement>(null);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -68,38 +72,59 @@ const Navbar = ({ isReady = true }: NavbarProps) => {
 
   // Update sliding blue indicator position on desktop
   useEffect(() => {
-    if (!navLinksWrapRef.current || !activePillRef.current) return;
-    const activeEl = navLinksWrapRef.current.querySelector<HTMLAnchorElement>(
+    const wrapper = navLinksWrapRef.current;
+    const pill = activePillRef.current;
+    if (!wrapper || !pill) return;
+    const activeEl = wrapper.querySelector<HTMLAnchorElement>(
       `a[href="#${activeSection}"]`
     );
-    if (activeEl) {
-      const activeRect = activeEl.getBoundingClientRect();
-      const wrapRect = navLinksWrapRef.current.getBoundingClientRect();
-      activePillRef.current.style.width = `${activeRect.width}px`;
-      activePillRef.current.style.height = `${activeRect.height}px`;
-      activePillRef.current.style.left = `${activeRect.left - wrapRect.left}px`;
-      activePillRef.current.style.top = `${activeRect.top - wrapRect.top}px`;
-      activePillRef.current.style.opacity = "1";
-    }
+    if (!activeEl) return;
+
+    const updatePill = () => {
+      pill.style.width = `${activeEl.offsetWidth}px`;
+      pill.style.height = `${activeEl.offsetHeight}px`;
+      pill.style.left = `${activeEl.offsetLeft}px`;
+      pill.style.top = `${activeEl.offsetTop}px`;
+      pill.style.opacity = "1";
+    };
+    updatePill();
+    const observer = new ResizeObserver(updatePill);
+    observer.observe(wrapper);
+    return () => observer.disconnect();
   }, [activeSection]);
 
   // Lock body scroll and Lenis scroll when mobile menu is open
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-      stopScroll();
-    } else {
-      document.body.style.overflow = "";
-      startScroll();
-    }
+    if (!mobileMenuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    stopScroll();
+    mobileCloseRef.current?.focus();
+
+    const mobileViewport = window.matchMedia("(max-width: 840px)");
+    const handleViewportChange = (event: MediaQueryListEvent) => {
+      if (!event.matches) setMobileMenuOpen(false);
+    };
+    mobileViewport.addEventListener("change", handleViewportChange);
+
     return () => {
-      document.body.style.overflow = "";
+      mobileViewport.removeEventListener("change", handleViewportChange);
+      document.body.style.overflow = previousOverflow;
       startScroll();
     };
   }, [mobileMenuOpen, stopScroll, startScroll]);
 
-  const scrollTo = (id: string) => {
+  const closeMobileMenu = () => {
     setMobileMenuOpen(false);
+    mobileToggleRef.current?.focus({ preventScroll: true });
+  };
+
+  const scrollTo = (id: string) => {
+    if (mobileMenuOpen) {
+      closeMobileMenu();
+      startScroll();
+    }
     const element = document.getElementById(id);
     if (element) {
       smoothScrollTo(element, { offset: -50, duration: 1.25 });
@@ -143,10 +168,7 @@ const Navbar = ({ isReady = true }: NavbarProps) => {
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollTo(item.id);
-                }}
+                aria-current={activeSection === item.id ? "location" : undefined}
                 className={`nav-link ${activeSection === item.id ? "active" : ""}`}
               >
                 {item.label}
@@ -156,7 +178,7 @@ const Navbar = ({ isReady = true }: NavbarProps) => {
 
           {/* Say Hello CTA */}
           <a
-            href="mailto:contact.pawan62@gmail.com"
+            href="#contact"
             className="nav-contact-btn"
           >
             <span>Say Hello</span>
@@ -177,7 +199,7 @@ const Navbar = ({ isReady = true }: NavbarProps) => {
 
           <div className="mobile-topbar-actions">
             <a
-              href="mailto:contact.pawan62@gmail.com"
+              href="#contact"
               className="mobile-quick-cta"
             >
               Say Hello
@@ -186,8 +208,10 @@ const Navbar = ({ isReady = true }: NavbarProps) => {
             <button
               className={`mobile-menu-toggle ${mobileMenuOpen ? "active" : ""}`}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              ref={mobileToggleRef}
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
             >
               <span className="toggle-line line-1" />
               <span className="toggle-line line-2" />
@@ -198,16 +222,34 @@ const Navbar = ({ isReady = true }: NavbarProps) => {
         {/* MOBILE FULL-SCREEN / SLIDE-DOWN OVERLAY MENU */}
         <div
           className={`mobile-menu-overlay ${mobileMenuOpen ? "open" : ""}`}
+          id="mobile-navigation"
           aria-hidden={!mobileMenuOpen}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") closeMobileMenu();
+            if (event.key !== "Tab") return;
+            const first = mobileCloseRef.current;
+            const last = mobileContactRef.current;
+            if (event.shiftKey && event.target === first) {
+              event.preventDefault();
+              last?.focus();
+            } else if (!event.shiftKey && event.target === last) {
+              event.preventDefault();
+              first?.focus();
+            }
+          }}
         >
-          <div className="mobile-menu-backdrop" onClick={() => setMobileMenuOpen(false)} />
+          <div className="mobile-menu-backdrop" onClick={closeMobileMenu} />
           
-          <div className="mobile-menu-content">
+          <div className="mobile-menu-content" data-lenis-prevent>
             <div className="mobile-menu-header">
               <span className="mobile-menu-eyebrow">NAVIGATION</span>
               <button
                 className="mobile-menu-close"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={closeMobileMenu}
+                ref={mobileCloseRef}
                 aria-label="Close menu"
               >
                 ✕
@@ -222,6 +264,7 @@ const Navbar = ({ isReady = true }: NavbarProps) => {
                     key={item.id}
                     onClick={() => scrollTo(item.id)}
                     className={`mobile-nav-item ${isActive ? "active" : ""}`}
+                    aria-current={isActive ? "location" : undefined}
                     style={{ transitionDelay: `${index * 40}ms` }}
                   >
                     <span className="mobile-nav-index">0{index + 1}</span>
@@ -275,7 +318,7 @@ const Navbar = ({ isReady = true }: NavbarProps) => {
                   Credly
                 </a>
                 <a
-                  href="CV_Pawan.pdf"
+                  href="/CV_Pawan.pdf"
                   download="Pawan_Kushwaha_CV.pdf"
                   className="mobile-social-link"
                 >
@@ -284,9 +327,14 @@ const Navbar = ({ isReady = true }: NavbarProps) => {
               </div>
 
               <a
-                href="mailto:contact.pawan62@gmail.com"
+                href="#contact"
                 className="mobile-menu-cta-btn"
-                onClick={() => setMobileMenuOpen(false)}
+                ref={mobileContactRef}
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  event.preventDefault();
+                  scrollTo("contact");
+                }}
               >
                 <span>Get in touch</span>
                 <span>↗</span>
@@ -306,7 +354,7 @@ const Navbar = ({ isReady = true }: NavbarProps) => {
 
         header.header-entered {
           opacity: 1;
-          transform: translateY(0);
+          transform: none;
           pointer-events: auto;
           transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
           z-index: 100000;
@@ -575,6 +623,7 @@ const Navbar = ({ isReady = true }: NavbarProps) => {
           .mobile-menu-overlay.open {
             pointer-events: all;
             visibility: visible;
+            transition: none;
           }
 
           .mobile-menu-backdrop {
@@ -598,6 +647,8 @@ const Navbar = ({ isReady = true }: NavbarProps) => {
             bottom: 0;
             width: 100%;
             max-width: 360px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
             background: #0d0d12;
             border-left: 1px solid var(--hairline-strong);
             padding: 1.5rem;
@@ -704,8 +755,9 @@ const Navbar = ({ isReady = true }: NavbarProps) => {
 
           .mobile-menu-socials {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
-            gap: 1.25rem;
+            gap: 0.75rem 1.25rem;
           }
 
           .mobile-social-link {

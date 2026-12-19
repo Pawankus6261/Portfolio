@@ -14,225 +14,154 @@ interface TrajectoryItem {
   credentialId?: string;
   highlights?: string[];
   link?: string;
+  linkLabel?: string;
 }
 
 const TRAJECTORY_DATA: TrajectoryItem[] = [
-  // =============================================
-  // 1. PROFESSIONAL EXPERIENCE & LEADERSHIP (Started 2024)
-  // =============================================
   {
     id: "devlinkhub",
     category: "experience",
-    year: "2026",
-    period: "Jul 2026 — Present",
+    year: "2025",
+    period: "Founded 2025 · Founder & Community Head",
     title: "Founder & Community Head",
-    org: "DevLinkHub · Self-employed",
-    badge: "Founder & Leadership",
-    desc: "Founded and lead DevLinkHub, a student-focused tech community connecting developers, innovators, and aspiring tech professionals. Building an open collaborative ecosystem through community hackathons, project showcases, and peer-to-peer mentoring with 1,200+ members.",
-    highlights: [
-      "Architected DevLinkHub platform with Next.js 14 App Router, React 18, TypeScript, and FastAPI backend with SQLite + ORM.",
-      "Engineered Neo-Brutalist design system, tactile retro cards, interactive terminal CLI, and automated registration pipeline.",
-      "Orchestrated 15+ collaborative open-source tech sprints, code reviews, and community workshops.",
-      "Core skills: Event Management, Team Leadership, Full-Stack Architecture, and Community Building.",
-    ],
+    org: "DevLinkHub",
+    badge: "Community",
+    desc: "Lead a student-focused developer community and platform where people can find teammates, projects, and hands-on challenges.",
+    highlights: ["Lead community outreach, event planning, partner work, the website, and tools for events."],
+    link: "https://www.devlinkhub.in/about",
+    linkLabel: "Meet the team ↗",
+  },
+  {
+    id: "arrival-x",
+    category: "experience",
+    year: "",
+    period: "Creative & Digital Lead",
+    title: "Creative & Digital Lead",
+    org: "The Arrival X",
+    badge: "Creative",
+    desc: "Creative and digital work across web development, graphic design, creative direction, and community initiatives.",
+    link: "https://www.thearrivalx.in/about",
+    linkLabel: "Team profile ↗",
+  },
+  {
+    id: "independent-developer",
+    category: "experience",
+    year: "2024",
+    period: "2024 — Present",
+    title: "Independent Developer",
+    org: "Freelance & personal projects",
+    badge: "Web · APIs · AI",
+    desc: "Build responsive business websites, dashboards, and backend APIs. Personal work also explores mobile audio, computer vision, and healthcare.",
+    highlights: ["Available for freelance websites, web apps, dashboards, and APIs."],
     link: "https://github.com/Pawankus6261",
+    linkLabel: "GitHub profile ↗",
+  },
+  {
+    id: "aws-academy-campus-support",
+    category: "experience",
+    year: "",
+    period: "Campus support",
+    title: "Course support",
+    org: "AWS Academy · Campus support",
+    badge: "Cloud",
+    desc: "Helped with course invitations and enrollment, class communication, and practical sessions on EC2 and project deployment.",
   },
   {
     id: "gfg-rep",
     category: "experience",
     year: "2026",
-    period: "Jan 2026 — Jun 2026 · 6 mos",
+    period: "Jan 2026 — Jun 2026",
     title: "Campus Representative",
-    org: "GeeksforGeeks · Internship",
-    badge: "Campus Leadership",
-    desc: "Played a pivotal role in fostering a collaborative technical environment at college through GeeksforGeeks, driving technical problem-solving, DSA workshops, and student developer initiatives on-site.",
-    highlights: [
-      "Organized campus-wide coding challenges, algorithmic bootcamps, and technical contests.",
-      "Mentored 200+ students on Data Structures & Algorithms, interview prep, and competitive programming.",
-      "Coordinated with student bodies to expand technical awareness and participation in hackathons.",
-      "Core skills: Leadership, Critical Thinking, Event Management, and Technical Mentorship.",
-    ],
+    org: "GeeksforGeeks",
+    badge: "Campus",
+    desc: "Supported student coding challenges, data structures and algorithms learning, and campus tech events.",
   },
   {
     id: "google-ambassador",
     category: "experience",
     year: "2025",
-    period: "Sep 2025 — Jan 2026 · 5 mos",
+    period: "Sep 2025 — Jan 2026",
     title: "Google Student Ambassador",
-    org: "Google · Internship",
-    badge: "Google Ambassador",
-    desc: "Represented Google's developer ecosystem on-site, promoting learning, modern cloud tools, and innovation among students through interactive workshops and developer community programs.",
-    highlights: [
-      "Evangelized Google technologies, Google Cloud, Android, and Machine Learning tools across student cohorts.",
-      "Organized study jams, technical hands-on labs, and hackathons focused on real-world engineering.",
-      "Built bridges between student developers and Google developer resources.",
-      "Core skills: Developer Relations, Public Speaking, Community Building, and Team Leadership.",
-    ],
+    org: "Google",
+    badge: "Campus",
+    desc: "Shared Google developer resources with students and supported campus workshops.",
   },
   {
-    id: "freelance-ai",
-    category: "experience",
-    year: "2024",
-    period: "2024 — Present · Engineering",
-    title: "Full Stack Developer & AI Engineer",
-    org: "Independent & Open Source · Started 2024",
-    badge: "AI & Full Stack",
-    desc: "Started professional software engineering journey in 2024, delivering scalable full-stack web applications and AI pipelines. Built high-concurrency FastAPI backends, responsive React dashboards, and computer vision models.",
-    highlights: [
-      "Engineered MediSync Adherence (OCR vision models and patient medication compliance tracking).",
-      "Built FasalSathii (AgriTech deep learning platform for crop pathology detection in 1.4s).",
-      "Developed DRONE-VIDEO-TO-3D-MODAL (computer vision pipeline for 3D point-cloud reconstruction from drone footage).",
-    ],
-    link: "https://github.com/Pawankus6261",
-  },
-
-  // =============================================
-  // 2. ACADEMICS & SCHOOLING (Exact Milestones)
-  // =============================================
-  {
-    id: "btech-college",
+    id: "bist-college",
     category: "education",
     year: "2024",
-    period: "2024 — 2028 · Joined College 2024",
-    title: "B.Tech in Computer Science & Engineering",
-    org: "Bansal Institute of Science & Technology · AI & ML Specialization",
-    badge: "Undergraduate Degree",
-    desc: "Joined college in 2024 to pursue B.Tech in CSE with specialization in Artificial Intelligence and Machine Learning. Active student community founder, Google Student Ambassador, and builder.",
-    highlights: [
-      "Specialized Domain: Deep Learning, Neural Networks, Computer Vision, DSA, DBMS, Operating Systems, Computer Networks.",
-      "Founder & Community Head of DevLinkHub on campus, leading 1,200+ student developers.",
-      "Campus Representative for GeeksforGeeks and Google Student Ambassador.",
-    ],
-  },
-  {
-    id: "school-12th",
-    category: "education",
-    year: "2024",
-    period: "2022 — 2024 · Completed 2024",
-    title: "Senior Secondary Schooling (Class XII — PCM)",
-    org: "Higher Secondary Board Examination · Science Stream",
-    badge: "Class XII (12th Grade)",
-    desc: "Completed Senior Secondary Schooling (Class 12th) in 2024 with a rigorous focus on Physics, Chemistry, Mathematics (PCM), and Computer Science.",
-    highlights: [
-      "Graduated high school in 2024 right before joining B.Tech Computer Science & Engineering.",
-      "Strong foundation in differential calculus, linear algebra, mechanics, and algorithmic thinking.",
-      "Built initial software projects in Python and C++.",
-    ],
-  },
-  {
-    id: "school-10th",
-    category: "education",
-    year: "2022",
-    period: "2020 — 2022 · Completed 2022",
-    title: "Secondary School Examination (Class X)",
-    org: "High School Board Examination",
-    badge: "Class X (10th Grade)",
-    desc: "Completed Secondary Schooling (Class 10th) in 2022 with strong academic honors in Mathematics, Science, and Information Technology.",
-    highlights: [
-      "Completed Class 10th in 2022, establishing early excellence in mathematics and scientific problem solving.",
-    ],
-  },
-
-  // =============================================
-  // 3. CERTIFICATIONS & VERIFIED ACCREDITATIONS
-  // =============================================
-  {
-    id: "cert-credly-profile",
-    category: "certificates",
-    year: "2026",
-    period: "Verified Digital Badges · Credly",
-    title: "Credly Official Accreditation Transcript",
-    org: "Credly · Verified Digital Credentials",
-    badge: "Credly Verified",
-    desc: "Comprehensive public transcript of industry-recognized credentials, cloud foundations, and technology certificates authenticated by issuing authorities.",
-    highlights: [
-      "Central repository of verified badges from AWS Academy and accredited tech partners.",
-      "Cryptographically verified credential metadata and achievement criteria.",
-    ],
-    link: "https://www.credly.com/users/pawan-kushwaha.ai",
-  },
-  {
-    id: "cert-leetcode-profile",
-    category: "certificates",
-    year: "2026",
-    period: "DSA & Problem Solving · LeetCode",
-    title: "LeetCode Algorithmic Problem Solving",
-    org: "LeetCode",
-    badge: "LeetCode Profile",
-    desc: "Consistent practice tackling Data Structures & Algorithms, dynamic programming, tree traversals, and algorithmic problem solving.",
-    highlights: [
-      "Deep focus on time and space complexity optimization in Python and C++.",
-      "Systematic mastery of arrays, graphs, hashing, and recursive paradigms.",
-    ],
-    link: "https://leetcode.com/u/Pawankushwaha6261/",
-  },
-  {
-    id: "cert-hackerrank-profile",
-    category: "certificates",
-    year: "2025",
-    period: "Skills & Badges · HackerRank",
-    title: "HackerRank Verified Developer Profile",
-    org: "HackerRank",
-    badge: "HackerRank Verified",
-    desc: "Verified developer profile with skill accreditations, SQL certifications, and algorithmic problem-solving milestones.",
-    highlights: [
-      "SQL (Basic) verified certificate holder.",
-      "Algorithmic challenges and competitive problem solving.",
-    ],
-    link: "https://www.hackerrank.com/profile/Pawankush6261",
+    period: "2024 — 2028 · Expected",
+    title: "B.Tech · Computer Science & Engineering",
+    org: "Bansal Institute of Science & Technology, Bhopal",
+    badge: "AI & ML",
+    desc: "Bachelor of Technology in Computer Science and Engineering, specialising in Artificial Intelligence and Machine Learning.",
   },
   {
     id: "cert-genai",
     category: "certificates",
     year: "2025",
-    period: "Aug 2025 · Google Cloud & Hack2skill",
-    title: "Gen AI Academy — Google Cloud & Hack2skill",
-    org: "Google Cloud Skills Boost · Hack2skill",
-    badge: "Google Cloud GenAI",
-    credentialId: "2025H2S04GENAI-AI200138",
-    desc: "Comprehensive certification covering Generative AI fundamentals, large language models (LLMs), prompt engineering, Google Cloud AI infrastructure, and multimodal solutions.",
-    link: "https://certificate.hack2skill.com/user/genai12/2025H2S04GENAI-A1200138",
+    period: "Aug 2025",
+    title: "Gen AI Academy",
+    org: "Google Cloud & Hack2skill",
+    badge: "Generative AI",
+    desc: "Gen AI Academy certificate.",
   },
   {
     id: "cert-aws",
     category: "certificates",
     year: "2025",
-    period: "May 2025 · Amazon Web Services",
-    title: "AWS Academy Graduate — Cloud Foundations",
+    period: "May 2025",
+    title: "AWS Academy Cloud Foundations",
     org: "Amazon Web Services (AWS)",
-    badge: "AWS Certified",
-    desc: "Accreditation in foundational cloud computing architecture, security, compute instances (EC2), storage services (S3), networking (VPC), and distributed cloud economics.",
-    link: "https://www.credly.com/go/6vnhhePC",
+    badge: "Cloud",
+    desc: "AWS Academy Cloud Foundations course.",
   },
   {
     id: "cert-sql",
     category: "certificates",
     year: "2025",
-    period: "Apr 2025 · HackerRank",
-    title: "SQL (Basic) Certification",
+    period: "Apr 2025",
+    title: "SQL (Basic)",
     org: "HackerRank",
-    badge: "HackerRank Verified",
-    credentialId: "8BB4A978450F",
-    desc: "Demonstrated proficiency in relational database queries, complex JOIN operations, filtering, grouping, aggregation functions, and subquery optimization.",
-    link: "https://www.hackerrank.com/certificates/8bb4a978450f",
+    badge: "SQL",
+    desc: "HackerRank SQL (Basic) certification.",
   },
   {
     id: "cert-deloitte",
     category: "certificates",
-    year: "2024",
-    period: "2024 · Deloitte",
+    year: "",
+    period: "Deloitte · Forage",
     title: "Data Analytics Job Simulation",
-    org: "Deloitte / Forage",
-    badge: "Deloitte Verified",
-    credentialId: "FwioH8fW52gtp5ySK",
-    desc: "Practical corporate simulation tackling enterprise analytics problems, data forensics, visualization dashboards, and business insights presentation.",
+    org: "Deloitte via Forage",
+    badge: "Analytics",
+    desc: "Completed a data analytics job simulation.",
+  },
+  {
+    id: "cert-saylor",
+    category: "certificates",
+    year: "2024",
+    period: "Dec 2024",
+    title: "Group Communication & Interview Skills",
+    org: "Saylor Academy",
+    badge: "Communication",
+    desc: "Courses in group communication and interview skills.",
+  },
+  {
+    id: "cert-c-programming",
+    category: "certificates",
+    year: "2024",
+    period: "Sep 2024",
+    title: "C Programming",
+    org: "Simplilearn",
+    badge: "Programming",
+    desc: "C Programming course certificate.",
   },
 ];
 
 const CATEGORIES = [
-  { id: "all", label: "All Milestones" },
-  { id: "experience", label: "Experience & Ambassadorship" },
-  { id: "education", label: "Academics & Schooling" },
+  { id: "all", label: "All" },
+  { id: "experience", label: "Experience & Community" },
+  { id: "education", label: "Education" },
   { id: "certificates", label: "Certifications" },
 ] as const;
 
@@ -250,14 +179,14 @@ const Experience = () => {
     <section className="experience-section" id="experience">
       <div className="container">
         <ScrollReveal direction="up" distance={25} duration={0.5}>
-          <div className="section-tag">04 / Trajectory & Pedigree</div>
+          <div className="section-tag">05 / Experience & Community</div>
         </ScrollReveal>
 
         <ScrollReveal direction="up" distance={30} duration={0.65} delay={0.1}>
           <div className="trajectory-header">
-            <h2 className="work-title">Experience & Academics</h2>
+            <h2 className="work-title">Experience & Community</h2>
             <p className="trajectory-subtitle">
-              Chronicle of engineering leadership, Google & GFG ambassadorship, academic journey, and verified technical credentials.
+              Community leadership, independent work, campus roles, education, and courses.
             </p>
           </div>
         </ScrollReveal>
@@ -312,7 +241,7 @@ const Experience = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="exp-link-icon"
-                        aria-label={`Verify credential or view link for ${item.title}`}
+                        aria-label={item.linkLabel ?? `View link for ${item.title}`}
                       >
                         ↗
                       </a>
@@ -350,7 +279,7 @@ const Experience = () => {
                         rel="noopener noreferrer"
                         className="exp-verify-pill"
                       >
-                        Verify Credential ↗
+                        {item.linkLabel ?? (item.category === "certificates" ? "View Credential ↗" : "View Link ↗")}
                       </a>
                     </div>
                   )}

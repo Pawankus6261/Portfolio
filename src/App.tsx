@@ -1,11 +1,13 @@
-import { useState } from "react";
+import { lazy, Suspense, useCallback, useLayoutEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { SmoothScrollProvider } from "@/context/SmoothScrollContext";
 import LoadingScreen from "@/components/LoadingScreen";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
 import About from "@/components/About";
+import Services from "@/components/Services";
 import TechStack from "@/components/TechStack";
 import Work from "@/components/Work";
 import Experience from "@/components/Experience";
@@ -13,6 +15,9 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import CustomCursor from "@/components/CustomCursor";
 import BackToTop from "@/components/BackToTop";
+
+const ServiceDetailPage = lazy(() => import("@/pages/ServiceDetailPage"));
+const ProjectDetailPage = lazy(() => import("@/pages/ProjectDetailPage"));
 
 const SESSION_STORAGE_KEY = "pawan_portfolio_visited";
 
@@ -24,14 +29,21 @@ const shouldShowLoader = () => {
   }
 };
 
-const App = () => {
+const PortfolioHome = () => {
   const [isLoading, setIsLoading] = useState(shouldShowLoader);
-  const [isSiteReady, setIsSiteReady] = useState(() => !shouldShowLoader());
+  const isSiteReady = !isLoading;
 
-  const handleLoadingComplete = () => {
+  // Return links from detail pages (including /?service=...#contact) can arrive before React mounts their targets.
+  useLayoutEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id === "services" || id === "work" || id === "contact" || id.startsWith("project-") || id.startsWith("more-project")) {
+      document.getElementById(id)?.scrollIntoView();
+    }
+  }, [isSiteReady]);
+
+  const handleLoadingComplete = useCallback(() => {
     setIsLoading(false);
-    setIsSiteReady(true);
-  };
+  }, []);
 
   return (
     <SmoothScrollProvider>
@@ -50,6 +62,7 @@ const App = () => {
         <Hero isReady={isSiteReady} />
         <Marquee />
         <About />
+        <Services />
         <TechStack />
         <Work />
         <Experience />
@@ -60,5 +73,18 @@ const App = () => {
     </SmoothScrollProvider>
   );
 };
+
+const App = () => (
+  <BrowserRouter>
+    <Suspense fallback={<main aria-busy="true" style={{ minHeight: "100svh" }} />}>
+      <Routes>
+        <Route path="/" element={<PortfolioHome />} />
+        <Route path="/projects/:projectSlug" element={<ProjectDetailPage />} />
+        <Route path="/services/:serviceSlug" element={<ServiceDetailPage />} />
+        <Route path="*" element={<ServiceDetailPage />} />
+      </Routes>
+    </Suspense>
+  </BrowserRouter>
+);
 
 export default App;

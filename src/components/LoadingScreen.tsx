@@ -12,6 +12,14 @@ const PHRASES = [
 
 const SESSION_STORAGE_KEY = "pawan_portfolio_visited";
 
+function rememberVisit() {
+  try {
+    sessionStorage.setItem(SESSION_STORAGE_KEY, "true");
+  } catch {
+    // The intro can finish even when browser storage is disabled.
+  }
+}
+
 export const LoadingScreen = ({ onComplete }: LoadingScreenProps) => {
   const [progress, setProgress] = useState(0);
   const [exitPhase, setExitPhase] = useState<"idle" | "counter-exit" | "split-exit">("idle");
@@ -41,9 +49,7 @@ export const LoadingScreen = ({ onComplete }: LoadingScreenProps) => {
     }
 
     if (isReduced) {
-      try {
-        sessionStorage.setItem(SESSION_STORAGE_KEY, "true");
-      } catch (e) {}
+      rememberVisit();
       setExitPhase("counter-exit");
       const quickTimer = setTimeout(() => {
         onComplete();
@@ -67,10 +73,10 @@ export const LoadingScreen = ({ onComplete }: LoadingScreenProps) => {
       fontsReady = true;
     }
 
+    const onLoad = () => {
+      windowLoaded = true;
+    };
     if (!windowLoaded) {
-      const onLoad = () => {
-        windowLoaded = true;
-      };
       window.addEventListener("load", onLoad, { once: true });
     }
 
@@ -78,27 +84,24 @@ export const LoadingScreen = ({ onComplete }: LoadingScreenProps) => {
     const minDuration = 1800; // minimum display time (ms)
     const maxDuration = 3500; // maximum display time (ms)
 
+    let exitTimer: ReturnType<typeof setTimeout>;
     const finishLoading = () => {
       if (completedRef.current) return;
       completedRef.current = true;
       setProgress(100);
 
-      try {
-        sessionStorage.setItem(SESSION_STORAGE_KEY, "true");
-      } catch (e) {}
+      rememberVisit();
 
       // Phase 1: At 100, counter scales up and fades
-      setTimeout(() => {
+      exitTimer = setTimeout(() => {
         setExitPhase("counter-exit");
 
         // Phase 2: Split panels slide apart with cubic-bezier(.7,0,.2,1) over 0.9s
-        setTimeout(() => {
+        exitTimer = setTimeout(() => {
           setExitPhase("split-exit");
 
           // Phase 3: Wait for panels to fully clear (0.9s), then trigger hero & navbar entrance
-          setTimeout(() => {
-            onComplete();
-          }, 900);
+          exitTimer = setTimeout(onComplete, 900);
         }, 320);
       }, 160);
     };
@@ -141,7 +144,12 @@ export const LoadingScreen = ({ onComplete }: LoadingScreenProps) => {
     };
 
     animationFrameId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(animationFrameId);
+    return () => {
+      window.removeEventListener("load", onLoad);
+      cancelAnimationFrame(animationFrameId);
+      clearTimeout(exitTimer);
+      completedRef.current = false;
+    };
   }, [onComplete]);
 
   // Digits indexing for odometer

@@ -8,14 +8,14 @@ interface HeroProps {
 }
 
 // Characters for KUSHWAHA with intentional wrapping depth:
-// Letters K, U, S pass behind the subject's right arm/shoulder
-// Letters H, W, A emerge in front across the chest, crossed arms, and watch
+// K and U pass behind the shoulder. Bring S forward so the arm can't hide it.
+// S, H, W, A emerge in front across the chest, crossed arms, and watch
 // Letter H dips behind the left elbow
 // Final letter A emerges in front on the right
 const KUSHWAHA_LETTERS = [
   { char: "K", front: false },
   { char: "U", front: false },
-  { char: "S", front: false },
+  { char: "S", front: true },
   { char: "H", front: true },
   { char: "W", front: true },
   { char: "A", front: true },
@@ -202,13 +202,12 @@ const Hero = ({ isReady = true }: HeroProps) => {
               filter: isReady ? "blur(0px)" : "blur(10px)",
             }}
             transition={{ duration: 1.1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            aria-hidden="true"
           >
             <motion.div
               style={{ x: pawanParallaxX, y: pawanParallaxY }}
               className="name-word-box"
             >
-              <h1 className="name-word pawan-word">PAWAN</h1>
+              <h1 className="name-word pawan-word" aria-label="Pawan Kushwaha">PAWAN</h1>
             </motion.div>
           </motion.div>
 
@@ -343,14 +342,14 @@ const Hero = ({ isReady = true }: HeroProps) => {
               <div className="flank-label-wrap">
                 <span className="flank-accent-bullet">✦</span>
                 <span className="flank-technical-label">
-                  CREATIVE DEVELOPER / AI × SOFTWARE
+                  FULL-STACK DEVELOPER · DEVLINKHUB FOUNDER
                 </span>
               </div>
               
               {/* Concise Description Paragraph */}
               <p className="flank-description">
-                Creative Developer & AI/ML Engineer building intelligent deep systems,
-                interactive architectures, and real-world digital experiences.
+                I design and build websites, dashboards and web apps. I also run DevLinkHub,
+                where students find teammates and build projects together.
               </p>
 
               {/* Minimal Magnetic CTAs */}
@@ -360,15 +359,8 @@ const Hero = ({ isReady = true }: HeroProps) => {
                   className="hero-cta-btn cta-primary"
                   ref={primaryBtnRef}
                   data-cursor="OPEN"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    const el = document.getElementById("work");
-                    if (el) {
-                      smoothScrollTo(el, { offset: -50, duration: 1.25 });
-                    }
-                  }}
                 >
-                  <span>EXPLORE MY WORK</span>
+                  <span>VIEW SELECTED WORK</span>
                   <svg
                     className="cta-arrow-icon"
                     viewBox="0 0 16 16"
@@ -388,15 +380,8 @@ const Hero = ({ isReady = true }: HeroProps) => {
                   className="hero-cta-btn cta-secondary"
                   ref={secondaryBtnRef}
                   data-cursor="OPEN"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    const el = document.getElementById("contact");
-                    if (el) {
-                      smoothScrollTo(el, { offset: -50, duration: 1.25 });
-                    }
-                  }}
                 >
-                  <span>LET’S CONNECT</span>
+                  <span>DISCUSS A PROJECT</span>
                 </a>
               </div>
             </div>
@@ -416,21 +401,24 @@ const Hero = ({ isReady = true }: HeroProps) => {
             <div className="technical-spec-block">
               <div className="spec-line">
                 <span className="spec-tag">SPEC.01</span>
-                <span className="spec-val">FOUNDER @ DEVLINKHUB</span>
+                <span className="spec-val">BHOPAL, INDIA</span>
               </div>
               <div className="spec-line">
                 <span className="spec-tag">SPEC.02</span>
-                <span className="spec-val">GOOGLE STUDENT AMBASSADOR</span>
+                <span className="spec-val">AVAILABLE FOR FREELANCE</span>
               </div>
               <div className="spec-line">
                 <span className="spec-tag">SPEC.03</span>
-                <span className="spec-val">B.TECH CSE (AI & ML · 2024–28)</span>
+                <span className="spec-val">CSE · AI & ML · BIST</span>
               </div>
             </div>
 
-            <div
+            <a
+              href="#about"
               className="flank-scroll-cue"
-              onClick={() => {
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
                 const el = document.getElementById("about");
                 if (el) {
                   smoothScrollTo(el, { offset: -30, duration: 1.2 });
@@ -438,10 +426,10 @@ const Hero = ({ isReady = true }: HeroProps) => {
               }}
             >
               <span className="scroll-cue-text">SCROLL TO EXPLORE</span>
-              <div className="scroll-cue-needle">
+              <span className="scroll-cue-needle">
                 <span className="needle-pulse" />
-              </div>
-            </div>
+              </span>
+            </a>
           </motion.div>
         </div>
       </div>
@@ -450,7 +438,7 @@ const Hero = ({ isReady = true }: HeroProps) => {
       <style>{`
         .hero-editorial-poster {
           position: relative;
-          min-height: 100svh;
+          min-height: 46rem;
           height: 100svh;
           width: 100%;
           background: #08080a;
@@ -571,7 +559,7 @@ const Hero = ({ isReady = true }: HeroProps) => {
         /* LAYER 1: PAWAN (Back layer, z-index: 10) */
         .layer-back-pawan {
           position: absolute;
-          top: clamp(13%, 16vh, 21%);
+          top: clamp(6rem, 16vh - 1rem, 21%);
           left: 0;
           right: 0;
           width: 100%;
@@ -597,8 +585,7 @@ const Hero = ({ isReady = true }: HeroProps) => {
           display: flex;
           align-items: flex-end;
           justify-content: center;
-          height: 82%;
-          max-height: clamp(520px, 78vh, 860px);
+          height: clamp(38rem, 78vh, 860px);
           pointer-events: auto;
           will-change: transform;
         }
@@ -630,7 +617,7 @@ const Hero = ({ isReady = true }: HeroProps) => {
         .portrait-cutout-img {
           display: block;
           height: 100%;
-          max-height: clamp(520px, 78vh, 860px);
+          max-height: 100%;
           width: auto;
           object-fit: contain;
           filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.95))
@@ -650,7 +637,8 @@ const Hero = ({ isReady = true }: HeroProps) => {
            ========================================================= */
         .layer-kushwaha-weave {
           position: absolute;
-          bottom: clamp(16%, 20vh, 24%);
+          /* Reserve space for the intro and buttons on shorter screens. */
+          bottom: max(20vh, 12rem + 5vh);
           top: auto;
           left: 0;
           right: 0;
@@ -671,7 +659,7 @@ const Hero = ({ isReady = true }: HeroProps) => {
         }
 
         .kushwaha-word {
-          font-size: clamp(3.8rem, 11.5vw, 12rem);
+          font-size: min(11.5vw, clamp(8.25rem, 19vh, 12rem));
           line-height: 0.85;
           letter-spacing: clamp(0.04em, 1.2vw, 0.1em);
           display: inline-flex;
@@ -728,7 +716,7 @@ const Hero = ({ isReady = true }: HeroProps) => {
         /* Left Flank Container */
         .flank-left-container {
           position: relative;
-          max-width: clamp(340px, 32vw, 460px);
+          max-width: clamp(26rem, 32vw, 460px);
           pointer-events: auto;
           will-change: transform, opacity, filter;
         }
@@ -803,16 +791,16 @@ const Hero = ({ isReady = true }: HeroProps) => {
         .flank-cta-row {
           display: flex;
           align-items: center;
-          gap: 1rem;
+          gap: 0.5rem;
           padding-top: 0.45rem;
-          flex-wrap: wrap;
+          flex-wrap: nowrap;
         }
 
         .hero-cta-btn {
           display: inline-flex;
           align-items: center;
           gap: 0.75rem;
-          padding: 0.85rem 1.75rem;
+          padding: 0.85rem 1rem;
           border-radius: 9999px;
           font-family: var(--font-mono);
           font-size: 0.78rem;
@@ -822,6 +810,7 @@ const Hero = ({ isReady = true }: HeroProps) => {
           transition: all 0.3s var(--ease-out);
           will-change: transform;
           cursor: pointer;
+          white-space: nowrap;
         }
 
         .cta-primary {
@@ -951,29 +940,52 @@ const Hero = ({ isReady = true }: HeroProps) => {
             font-size: clamp(5rem, 18vw, 14rem);
           }
           .kushwaha-word {
-            font-size: clamp(3.8rem, 13vw, 10.5rem);
-          }
-          .flank-left-container {
-            max-width: 360px;
+            font-size: min(13vw, clamp(8.25rem, 19vh, 10.5rem));
           }
           .technical-spec-block {
             display: none;
           }
         }
 
+        @media (min-width: 641px) and (max-width: 1500px) {
+          .flank-cta-row {
+            flex-wrap: nowrap;
+            gap: 0.6rem;
+          }
+          .hero-cta-btn {
+            padding: 0.8rem 0.85rem;
+            font-size: 0.72rem;
+            letter-spacing: 0.07em;
+            gap: 0.5rem;
+            white-space: nowrap;
+          }
+        }
+
+        @media (min-width: 1201px) and (min-aspect-ratio: 3/2) {
+          .layer-kushwaha-weave {
+            bottom: max(20vh, 14rem + 4vh);
+          }
+          .hero-bottom-flanks {
+            transform: translateY(1.4rem);
+          }
+        }
+
+        @media (min-width: 1501px) and (min-aspect-ratio: 3/2) {
+          .layer-kushwaha-weave {
+            bottom: max(14vh, 10rem + 2vh);
+          }
+        }
+
         @media (max-width: 900px) {
           .layer-middle-portrait {
-            height: 74%;
-          }
-          .portrait-cutout-img {
-            max-height: clamp(400px, 62vh, 560px);
+            height: min(74%, 560px);
           }
           .layer-back-pawan {
             top: 15%;
           }
           .layer-kushwaha-weave {
             top: auto;
-            bottom: clamp(12%, 16vh, 20%);
+            bottom: max(14vh, 9.5rem + 4.5vh);
           }
           .flank-right {
             display: none;
@@ -983,8 +995,8 @@ const Hero = ({ isReady = true }: HeroProps) => {
           }
         }
 
-        /* Tablet & Mobile: Unify KUSHWAHA into single crisp foreground layer */
-        @media (max-width: 768px) {
+        /* Keep the complete name readable where the portrait fills the stage. */
+        @media (max-width: 900px), (max-aspect-ratio: 3/2) {
           .kushwaha-behind {
             display: none !important;
           }
@@ -1038,7 +1050,7 @@ const Hero = ({ isReady = true }: HeroProps) => {
           }
           .layer-kushwaha-weave {
             top: auto;
-            bottom: clamp(6%, 8vh, 12%);
+            bottom: clamp(2%, 4vh, 7%);
           }
           .kushwaha-word {
             font-size: clamp(2rem, 9.6vw, 3.4rem);
@@ -1086,9 +1098,22 @@ const Hero = ({ isReady = true }: HeroProps) => {
         }
 
         @media (max-width: 360px) {
-          .flank-cta-row {
-            grid-template-columns: 1fr;
-            gap: 0.5rem;
+          .hero-cta-btn {
+            padding: 0.75rem 0.25rem;
+            font-size: 0.58rem;
+            letter-spacing: 0.01em;
+            gap: 0.25rem;
+          }
+          .cta-arrow-icon {
+            width: 12px;
+            height: 12px;
+          }
+        }
+
+        @media (max-width: 320px) {
+          .hero-cta-btn {
+            padding: 0.65rem 0.2rem;
+            font-size: 0.52rem;
           }
         }
       `}</style>
